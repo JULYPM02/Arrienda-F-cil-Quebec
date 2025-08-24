@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar Propiedad</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="formulario">
+        <h2>Editar Propiedad</h2>
+        <form method="post">
+            <input type="text" name="titulo" placeholder="Título" value="{{ propiedad.titulo }}" required>
+            <input type="text" name="ciudad" placeholder="Ciudad" value="{{ propiedad.ciudad }}" required>
+            <input type="text" name="barrio" placeholder="Barrio" value="{{ propiedad.barrio }}">
+            <input type="text" name="direccion" placeholder="Dirección" value="{{ propiedad.direccion }}">
+            <input type="number" name="precio" placeholder="Precio" value="{{ propiedad.precio }}" required>
+            <input type="text" name="tipo" placeholder="Tipo" value="{{ propiedad.tipo }}">
+            <input type="number" name="habitaciones" placeholder="Habitaciones" value="{{ propiedad.habitaciones }}">
+            <input type="number" name="baños" placeholder="Baños" value="{{ propiedad.baños }}">
+            <textarea name="descripcion" placeholder="Descripción">{{ propiedad.descripcion }}</textarea>
+
+            <label><input type="checkbox" name="amueblado" {% if propiedad.amueblado %}checked{% endif %}> Amueblado</label>
+            <label><input type="checkbox" name="cerca_transporte" {% if propiedad.cerca_transporte %}checked{% endif %}> Cerca de transporte</label>
+            <label><input type="checkbox" name="cerca_escuelas" {% if propiedad.cerca_escuelas %}checked{% endif %}> Cerca de escuelas</label>
+            <label><input type="checkbox" name="servicios_para_inmigrantes" {% if propiedad.servicios_para_inmigrantes %}checked{% endif %}> Servicios para inmigrantes</label>
+
+            <button type="submit">Guardar Cambios</button>
+        </form>
+    </div>
+</body>
+</html>

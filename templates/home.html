@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio - Arrienda Fácil Québec</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f7f9fc;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            padding: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* centramos el contenido */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .navbar img {
+            max-height: 80px; /* tamaño proporcional */
+            width: auto;
+            display: block;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 220px;
+            background-color: #fff;
+            border-right: 1px solid #ddd;
+            height: 100vh;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            margin-top: 120px; /* deja espacio bajo la navbar */
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+        display: block;
+        padding: 12px 20px;
+        margin: 10px;
+        background-color: #2980b9; /* Azul principal */
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        text-align: center;
+        transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .sidebar a:hover {
+        background-color: #3498db; /* Azul más claro al pasar el mouse */
+        transform: scale(1.05);
+        }
+
+
+        /* ===== CONTENIDO ===== */
+        .container {
+            max-width: 800px;
+            margin: 150px auto 40px auto; /* espacio por navbar */
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .listado_propiedades {
+            margin: 20px 0;
+        }
+
+        .tarjeta {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #f9f9f9;
+            text-align: left;
+        }
+
+        .tarjeta h3 {
+            margin-top: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: #1e88e5;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: #1565c0;
+        }
+
+        p {
+            font-size: 1rem;
+            margin-top: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra superior (logo centrado) -->
+    <div class="navbar">
+        <img src="/static/arrienda facil Quebec.jpg" alt="Logo Arrienda Facil Quebec">
+    </div>
+
+    <!-- Menú lateral -->
+    <div class="sidebar">
+        <h2>Menú</h2>
+        <a href="/">Inicio</a>
+        <a href="/registro">Registrarse</a>
+        <a href="/login">Iniciar sesión</a>
+        <a href="/nueva_propiedad">Publicar Propiedad</a>
+        <a href="/propiedades">Ver Propiedades</a>
+        <a href="/faq">FAQ</a>
+        <a href="/contacto">Contacto</a>
+        <a href="/acerca">Acerca de</a>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        <h1>Bienvenido a <br> <strong>Arrienda Fácil Québec</strong></h1>
+
+        {% if propiedades %}
+            <h2>Propiedades disponibles</h2>
+            <div class="listado_propiedades">
+                {% for propiedad in propiedades %}
+                    <div class="tarjeta">
+                        <h3>{{ propiedad.titulo }}</h3>
+                        <a href="/propiedad/{{ propiedad.id }}" class="btn">Ver más</a>
+                        <p>{{ propiedad.descripcion }}</p>
+                        <p><strong>Ciudad:</strong> {{ propiedad.ciudad }}</p>
+                        <p><strong>Precio:</strong> ${{ propiedad.precio }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No hay propiedades publicadas aún.</p>
+        {% endif %}
+
+        <p>Encuentra o publica propiedades fácilmente en Québec.</p>
+    </div>
+</body>
+</html>
+

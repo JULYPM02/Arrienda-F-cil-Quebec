@@ -1,0 +1,26 @@
+<!-- detalle_propiedad.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ propiedad.titulo }}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="tarjeta">
+        <h2>{{ propiedad.titulo }}</h2>
+        <p><strong>Ciudad:</strong> {{ propiedad.ciudad }}</p>
+        <p><strong>Barrio:</strong> {{ propiedad.barrio }}</p>
+        <p><strong>Dirección:</strong> {{ propiedad.direccion }}</p>
+        <p><strong>Descripción:</strong> {{ propiedad.descripcion }}</p>
+        <p><strong>Precio:</strong> ${{ propiedad.precio }}</p>
+        <p><strong>Tipo:</strong> {{ propiedad.tipo }}</p>
+        <p><strong>Habitaciones:</strong> {{ propiedad.habitaciones }}</p>
+        <p><strong>Baños:</strong> {{ propiedad.baños }}</p>
+        <p><strong>Amueblado:</strong> {{ "Sí" if propiedad.amueblado else "No" }}</p>
+
+        {% if es_dueno %}
+            <a href="/editar-propiedad/{{ propiedad.id }}" class="btn">Editar propiedad</a>
+        {% endif %}
+    </div>
+</body>
+</html>

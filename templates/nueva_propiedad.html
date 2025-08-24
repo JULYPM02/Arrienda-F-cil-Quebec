@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Publicar Propiedad</title>
+</head>
+<body>
+    <h1>Publicar Nueva Propiedad</h1>
+    <form action="/nueva-propiedad" method="post">
+        <label>Título:</label><br>
+        <input type="text" name="titulo"><br>
+
+        <label>Descripción:</label><br>
+        <textarea name="descripcion"></textarea><br>
+
+        <label>Ciudad:</label><br>
+        <input type="text" name="ciudad"><br>
+
+        <label>Barrio:</label><br>
+        <input type="text" name="barrio"><br>
+
+        <label>Precio:</label><br>
+        <input type="number" name="precio"><br>
+
+        <label>Tipo:</label><br>
+        <input type="text" name="tipo"><br>
+
+        <label>Habitaciones:</label><br>
+        <input type="number" name="habitaciones"><br>
+
+        <label>Baños:</label><br>
+        <input type="number" name="banos"><br>
+
+        <label>Amueblado:</label>
+        <input type="checkbox" name="amueblado"><br>
+
+        <label>Cerca de transporte:</label>
+        <input type="checkbox" name="cerca_transporte"><br>
+
+        <label>Cerca de escuelas:</label>
+        <input type="checkbox" name="cerca_escuelas"><br>
+
+        <label>Servicios para inmigrantes:</label>
+        <input type="checkbox" name="servicios_para_inmigrantes"><br>
+
+        <label>ID del Propietario:</label><br>
+        <input type="number" name="propietario_id"><br><br>
+
+        <button type="submit">Publicar</button>
+    </form>
+    <a href="/">Volver al inicio</a>
+</body>
+</html>
